@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadwal Tugas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HALAMAN LOGIN ========== -->
+  <div id="halaman-login" hidden>
+    <div class="kotak-login">
+      <h1>Login pengguna</h1>
+      <div id="pesan-login" class="pesan galat" hidden></div>
+      <form id="form-login">
+        <div class="item-form">
+          <label for="username">Nama pengguna <span class="wajib">*</span></label>
+          <input id="username" autocomplete="username" required>
+        </div>
+        <div class="item-form">
+          <label for="password">Kata sandi <span class="wajib">*</span></label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="tombol utama">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== HALAMAN UTAMA ========== -->
+  <div id="halaman-utama" hidden>
+    <div id="toolbar">
+      <span class="merek">Jadwal Tugas</span>
+      <span class="spasi"></span>
+      <span id="nama-user"></span>
+      <button id="btn-keluar" type="button">Keluar</button>
+    </div>
+
+    <main id="konten">
+      <h1>Tugas Kuliah</h1>
+
+      <ul class="tab" id="tab">
+        <li><button type="button" class="aktif" data-tab="tambah">Masukkan tugas</button></li>
+        <li><button type="button" data-tab="daftar">List tugas <span id="jml-daftar" class="hitung"></span></button></li>
+        <li><button type="button" data-tab="riwayat">Riwayat</button></li>
+      </ul>
+
+      <div id="pesan" class="pesan sukses" hidden></div>
+
+      <!-- Tab 1: Masukkan tugas -->
+      <section id="p-tambah">
+        <form id="form-tugas">
+          <div class="item-form">
+            <label for="nama">Nama tugas <span class="wajib">*</span></label>
+            <input id="nama" maxlength="120" required>
+          </div>
+          <div class="item-form">
+            <label for="matkul">Mata kuliah <span class="wajib">*</span></label>
+            <input id="matkul" maxlength="80" required>
+          </div>
+          <div class="item-form">
+            <label for="tenggat">Tanggal dan jam tenggat <span class="wajib">*</span></label>
+            <input id="tenggat" type="datetime-local" required>
+          </div>
+          <button type="submit" class="tombol utama">Simpan tugas</button>
+        </form>
+      </section>
+
+      <!-- Tab 2: List tugas -->
+      <section id="p-daftar" hidden>
+        <p><button id="btn-notif" type="button" class="tombol kecil">Aktifkan notifikasi</button></p>
+        <div id="wadah-daftar"></div>
+      </section>
+
+      <!-- Tab 3: Riwayat tugas yang sudah dikerjakan -->
+      <section id="p-riwayat" hidden>
+        <div id="wadah-riwayat"></div>
+        <p><button id="btn-kosongkan" type="button" class="tombol kecil bahaya" hidden>Kosongkan riwayat</button></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

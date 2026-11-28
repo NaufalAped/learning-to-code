@@ -1,0 +1,183 @@
+/* Tampilan terinspirasi tema admin Drupal 7 (Seven):
+   toolbar gelap, tab "primary tabs", form dengan label tebal,
+   tabel zebra, dan kotak pesan hijau/merah/kuning. */
+
+:root {
+  --biru: #0074bd;
+  --biru-gelap: #006ab0;
+  --latar: #e0e0d8;
+  --garis: #ccc;
+  --teks: #333;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--teks);
+  font: 14px/1.5 "Lucida Grande", "Lucida Sans Unicode", Verdana, Arial, sans-serif;
+}
+
+h1 {
+  margin: 0 0 14px;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--biru);
+  outline-offset: 1px;
+}
+
+/* ----- Toolbar atas ----- */
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #333;
+  color: #fff;
+  padding: 0 16px;
+  height: 40px;
+}
+#toolbar .merek { font-weight: bold; }
+#toolbar .spasi { flex: 1; }
+#toolbar button {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  padding: 10px 6px;
+  font: inherit;
+  cursor: pointer;
+}
+#toolbar button:hover { text-decoration: underline; }
+
+/* ----- Konten utama ----- */
+#konten {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--garis);
+}
+
+/* ----- Tab ----- */
+.tab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0 0 0 0;
+  border-bottom: 1px solid var(--garis);
+}
+.tab li { margin-bottom: -1px; }
+.tab button {
+  background: #f0f0f0;
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 4px 4px 0 0;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+.tab button:hover { background: #fafafa; }
+.tab button.aktif {
+  background: #fff;
+  border-bottom-color: #fff;
+  border-top: 2px solid var(--biru);
+  color: var(--biru);
+  font-weight: bold;
+}
+.hitung:not(:empty) {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 0 6px;
+  background: var(--biru);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ----- Form ----- */
+.item-form { margin-bottom: 16px; }
+label { display: block; margin-bottom: 4px; font-weight: bold; }
+.wajib { color: #e00; }
+input {
+  width: 100%;
+  max-width: 460px;
+  padding: 6px 8px;
+  border: 1px solid #b3b3b3;
+  border-radius: 3px;
+  font: inherit;
+  background: #fff;
+}
+input:focus { border-color: var(--biru); }
+
+/* ----- Tombol ----- */
+.tombol {
+  padding: 7px 16px;
+  border: 1px solid var(--garis);
+  border-radius: 4px;
+  background: #e4e4e4;
+  color: var(--teks);
+  font: inherit;
+  cursor: pointer;
+}
+.tombol:hover { background: #d8d8d8; }
+.tombol.utama {
+  background: var(--biru);
+  border-color: var(--biru-gelap);
+  color: #fff;
+  font-weight: bold;
+}
+.tombol.utama:hover { background: var(--biru-gelap); }
+.tombol.kecil { padding: 4px 10px; font-size: 13px; }
+.tombol.bahaya { color: #a51b00; border-color: #ed541d; background: #fff; }
+.tombol.bahaya:hover { background: #fef5f1; }
+
+/* ----- Kotak pesan ----- */
+.pesan {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid;
+  border-radius: 3px;
+}
+.pesan.sukses { background: #f8fff0; border-color: #be7; color: #234600; }
+.pesan.galat  { background: #fef5f1; border-color: #ed541d; color: #8c2e0b; }
+.kosong {
+  padding: 10px 14px;
+  background: #fffce5;
+  border: 1px solid #f4e7a0;
+  color: #840;
+}
+
+/* ----- Tabel ----- */
+.gulir { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: #e1e2dc;
+  border-bottom: 1px solid #bebfb9;
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+td { padding: 8px 10px; border-bottom: 1px solid #e0e0e0; vertical-align: middle; }
+tbody tr:nth-child(even) { background: #f3f4ee; }
+tr.dekat { background: #fffce5 !important; }
+tr.terlambat { background: #fef5f1 !important; }
+
+/* ----- Halaman login ----- */
+.kotak-login {
+  width: calc(100% - 32px);
+  max-width: 380px;
+  margin: 90px auto 0;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--garis);
+}
+.kotak-login h1 { font-size: 24px; }
+.kotak-login input { max-width: none; }

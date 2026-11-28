@@ -1,0 +1,53 @@
+// 1. Ambil data yang sudah tersimpan (kalau belum ada, mulai dari daftar kosong)
+let tugas = JSON.parse(localStorage.getItem("tugas")) || [];
+
+// 2. Ambil elemen dari HTML berdasarkan id-nya
+const form = document.getElementById("form-tugas");
+const daftar = document.getElementById("daftar-tugas");
+
+// 3. Simpan data ke localStorage (penyimpanan di browser)
+function simpan() {
+  localStorage.setItem("tugas", JSON.stringify(tugas));
+}
+
+// 4. Tampilkan semua tugas ke layar
+function tampilkan() {
+  daftar.innerHTML = "";
+
+  // Urutkan dari tenggat yang paling dekat
+  tugas.sort((a, b) => a.tenggat.localeCompare(b.tenggat));
+
+  tugas.forEach((t, i) => {
+    const li = document.createElement("li");
+    li.textContent = t.nama + " (" + t.matkul + "), " + t.tenggat.replace("T", " jam ");
+
+    const hapus = document.createElement("button");
+    hapus.textContent = "Hapus";
+    hapus.onclick = () => {
+      tugas.splice(i, 1); // buang tugas ke-i
+      simpan();
+      tampilkan();
+    };
+
+    li.appendChild(hapus);
+    daftar.appendChild(li);
+  });
+}
+
+// 5. Saat formulir dikirim, tambahkan tugas baru
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // cegah halaman reload
+
+  tugas.push({
+    nama: document.getElementById("nama").value,
+    matkul: document.getElementById("matkul").value,
+    tenggat: document.getElementById("tenggat").value,
+  });
+
+  simpan();
+  form.reset();
+  tampilkan();
+});
+
+// 6. Tampilkan data saat halaman pertama kali dibuka
+tampilkan();
