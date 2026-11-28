@@ -1,7 +1,7 @@
 // ===== Pengaturan login =====
 // Catatan: ini hanya pembatas tampilan. Kode ini bisa dibaca siapa pun yang
 // membuka "View source", jadi jangan pakai kata sandi yang sama dengan akun lain.
-const USERNAME = "NaufalJiwoo";
+const USERNAME = "Mahasiswa";
 const PASSWORD = "081333";
 const KUNCI_LOGIN = "login-tersimpan";
 
